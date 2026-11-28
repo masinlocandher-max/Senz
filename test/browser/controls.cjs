@@ -42,13 +42,13 @@ const catalog = require('../../components/product-catalog.json');
     assert.ok(await page.locator('#example-business').isVisible());
     await page.goto(`${base}/index.html`);
     const flow = await page.evaluate(() => {
-      const hero = document.querySelector('.home-opening');
+      const hero = document.querySelector('.home-promotions');
       const sections = [...document.querySelector('main').children];
       const control = hero.querySelector('.button');
       const style = getComputedStyle(control);
-      return { second: sections[1].id, radius: parseFloat(style.borderRadius), shadow: style.boxShadow, position: style.position };
+      return { first: sections[0].classList.contains('home-promotions'), radius: parseFloat(style.borderRadius), shadow: style.boxShadow, position: style.position };
     });
-    assert.equal(flow.second, 'website-rental');
+    assert.equal(flow.first, true);
     assert.ok(flow.radius >= 24 && flow.shadow !== 'none');
     assert.ok(!['absolute','fixed'].includes(flow.position));
     // Wait for the browser's completed scroll, not an intermediate progress frame.

@@ -58,6 +58,7 @@ const machineCopy = `# SENZ Strategic Communications and Digital Solutions
 
 FMB&CO → SENZ Strategic Communications & Digital Solutions → SENZ products and services.
 Public website: https://www.senzpr.com/
+SENZ clarifies what organizations offer and designs websites and digital tools around how their business works. Booking and point-of-sale workflows are examples for project scoping, not currently released products.
 
 SENZ sells and explains. SENZ App delivers authorized tools. Legit Official Site acquires and routes demand.
 Public inquiries and quotations do not activate a product. No automatic checkout or payment processing is offered.
@@ -74,6 +75,7 @@ ${c.products.map(p=>`- ${p.name}: ${p.summary} ${p.pricePhp==null?'Request a Quo
 LEGIT OFFICIAL SITE — A Digital Solution by SENZ.
 YOUR WEBSITE. YOUR SPACE. YOUR RULES.
 The canonical product page is https://www.senzpr.com/legit-official-site/.
+Creator website rental: one portfolio page for selected work, collaboration services and brand or booking inquiries. Quote only, subject to scope and availability. Not instant booking, fan subscriptions or checkout. https://www.senzpr.com/legit-official-site/#creator-websites
 Customer control is subject to law, security, hosting policies, intellectual-property rights, SENZ terms and agreed technical limits.
 `;
 for (const file of ['llms.txt','llms-full.txt']) save(file,machineCopy);

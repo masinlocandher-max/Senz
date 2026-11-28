@@ -22,7 +22,7 @@ export function rentalInclusions() {
 }
 
 export function rentalQuote(action) {
-  return `<section class="los-section los-rental-band" id="rental-quote" aria-labelledby="quote-title"><div class="los-wrap los-rental-grid"><div><h2 id="quote-title">Know the scope.<br>Know the ongoing cost.</h2><p>Your quote brings the setup, recurring service and responsibilities together before you decide. No payment is collected on this page.</p>${action('Request a rental quote','../contact.html?interest=Legit%20Official%20Site','rental-quote')}</div><dl class="los-definition-rows">${rows(content.quote)}</dl></div></section>`;
+  return `<section class="los-section los-rental-band" id="rental-quote" aria-labelledby="quote-title"><div class="los-wrap los-rental-grid"><div><h2 id="quote-title">Know the scope.<br>Know the ongoing cost.</h2><p>Your quote brings the setup, recurring service and responsibilities together before you decide. No payment is collected on this page.</p>${action('Request a rental quote','../contact.html?interest=Legit%20Official%20Site','rental-quote')}<p class="los-note">Prefer email? Send your website requirements to <a href="mailto:info.senz.pr@gmail.com">info.senz.pr@gmail.com</a>. This is an inquiry, not an order.</p></div><dl class="los-definition-rows">${rows(content.quote)}</dl></div></section>`;
 }
 
 export function rentalQuestions() {

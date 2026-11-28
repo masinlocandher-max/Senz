@@ -1,0 +1,60 @@
+.home-promotions{padding:32px 0 12px;background:radial-gradient(ellipse at 90% 2%,#dbe7ff 0%,transparent 64%),#edf3ff}
+.home-promo-heading,.home-promo-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#43546f;font-size:12px;font-weight:650}
+.home-promo-heading{padding:0 0 12px;text-transform:uppercase;letter-spacing:.09em}
+.home-promo-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:16px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;border-radius:24px;scrollbar-width:thin;scrollbar-color:#7c92bd transparent}
+.home-promo-track[data-enhanced]{scrollbar-width:none}
+.home-promo-track:focus-visible{outline:3px solid #003df9;outline-offset:4px}
+.home-promo-slide{scroll-snap-align:start;min-width:0;display:grid;align-items:center;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(18px,4vw,65px);padding:clamp(24px,4.6vw,68px);border:1px solid #afc5ed;border-radius:24px;background:linear-gradient(115deg,#fdfdff 10%,#edf3ffde 58%,#d3e2ff);}
+.home-promo-slide:nth-child(2){background:linear-gradient(115deg,#fff 10%,#edf7f6 58%,#cfebe6)}
+.home-promo-slide:nth-child(3){background:linear-gradient(115deg,#fff 10%,#f1effa 58%,#e5dff9)}
+.senz-home .home-promo-kicker{margin-bottom:14px;font-size:12px;line-height:1.4;color:#254785;font-weight:730;letter-spacing:.08em}
+.senz-home .home-promo-copy :is(h1,h2){font-size:clamp(35px,5vw,74px);line-height:1.01;margin:0 0 16px;text-wrap:balance}
+.senz-home .home-promo-description{font-size:clamp(15px,1.35vw,18px);line-height:1.6;color:#293c56;max-width:490px}
+.home-promo-copy .button-row{margin-top:18px;gap:10px 18px}
+.senz-home .home-promo-note{font-size:12px;line-height:1.5;color:#465675;margin-top:12px}
+.home-promo-visual{display:grid;gap:12px;text-align:center;min-width:0}
+.home-promo-mock{padding:17px clamp(12px,3vw,36px) 26px;text-align:left;border:1px solid #a2b8e0;border-radius:20px;background:#ffffffad;box-shadow:0 20px 40px #1b397421,inset 0 1px #fff}
+.home-promo-mock-bar{display:flex;gap:6px;padding-bottom:18px;margin-bottom:21px;border-bottom:1px solid #cbd8ed}
+.home-promo-mock-bar i{width:6px;height:6px;border-radius:50%;background:#6983b1}
+.home-promo-mock p,.home-promo-visual small{font-size:12px;color:#3f5377}
+.home-promo-mock strong{display:block;font:400 clamp(25px,4vw,49px)/1.04 Georgia,serif;margin:7px 0 17px;overflow-wrap:anywhere}
+.home-promo-mock span{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 11px;border-radius:8px;background:#e4edff;font-size:12px;font-weight:620;color:#213755;margin-top:6px}
+.home-promo-mock .home-icon{width:15px;height:15px}
+.home-promo-controls{margin-top:10px;font-variant-numeric:tabular-nums}
+.home-promo-controls[hidden]{display:none}
+.home-promo-controls>div{display:flex;gap:9px}
+.home-promo-controls button{width:44px;height:44px;border-radius:50%;border:1px solid #93a8ce;background:#ffffffad;color:#10234e;font:600 20px/1 system-ui;cursor:pointer;transition:background-color .18s ease}
+.home-promo-controls button:focus-visible{outline:3px solid #003df9;outline-offset:2px}
+.home-promo-controls button:hover{background:#dce8ff}
+.home-promo-controls button[aria-disabled=true]{opacity:.5;cursor:default}
+@media(max-width:720px){
+  .home-promotions{padding-top:19px}
+  .home-promotions .home-shell{width:calc(100% - 30px)}
+  .home-promo-slide{grid-template-columns:1fr;gap:15px;padding:20px}
+  .senz-home .home-promo-copy :is(h1,h2){font-size:clamp(31px,8vw,46px)}
+  .home-promo-visual{display:none}
+  .home-promo-copy .button-row{align-items:flex-start;margin-top:13px}
+}
+@media(prefers-reduced-motion:reduce){.home-promo-controls button{transition:none}}
+.senz-home .home-overview{padding-top:16px}
+.senz-home .home-overview h2{font-size:clamp(29px,3vw,44px);margin-bottom:12px}
+.senz-home .home-overview .home-audience{padding:18px 0 23px;font-size:14px;color:#43546f}
+.senz-home .home-company-note{padding:20px 0;border-block-start:1px solid #cbd7ee;background:#f7f9ff;color:#354760}
+.home-company-note .home-shell{display:flex;gap:12px 30px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.senz-home .home-company-last{padding:36px 0}
+.senz-home .home-company-last h2{margin-bottom:10px;font-size:clamp(28px,3.5vw,45px)}
+@media(max-width:720px){
+  .home-promo-visual{display:block;text-align:left}
+  .home-promo-mock{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;padding:9px 12px;border-radius:9px;box-shadow:none}
+  .home-promo-mock :is(.home-promo-mock-bar,span){display:none}
+  .home-promo-mock p{font-size:10px}
+  .home-promo-mock strong{margin:0;font:600 12px/1.3 system-ui}
+  .home-promo-visual small{display:block;margin-top:4px;font-size:10px}
+}
+.senz-home .home-promo-positioning{margin:0 0 15px;color:#293c56;font-size:14px;line-height:1.45;font-weight:500}
+@media(max-width:720px){
+  .home-promo-heading{align-items:flex-start;font-size:10px;line-height:1.35;letter-spacing:.04em;padding-bottom:5px}
+  .senz-home .home-promo-positioning{font-size:12px;margin-bottom:10px}
+}
+
+.home-promo-controls button .home-icon{width:19px;height:19px}

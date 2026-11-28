@@ -55,3 +55,27 @@ test('no page or stylesheet loads a font from an outside provider',()=>{
  const files=[...pages,...fs.readdirSync(root+'/components').filter(x=>x.endsWith('.css')).map(x=>'components/'+x)];
  for(const file of files)assert.doesNotMatch(fs.readFileSync(root+'/'+file,'utf8'),/fonts\.(googleapis|gstatic)\.com/,file);
 });
+
+test('the homepage renders creator rental first without JavaScript and keeps the founder portrait on About', () => {
+ const home=contents.get('index.html');
+ const rental=contents.get('legit-official-site/index.html');
+ const first=home.slice(home.indexOf('<main id="main-content">'),home.indexOf('<section class="home-opening'));
+ assert.match(first,/<h1[^>]+>Website rental for content creators<\/h1>/);
+ assert.match(first,/href="mailto:info\.senz\.pr@gmail\.com\?subject=Creator%20website%20rental%20quote/);
+ assert.match(first,/href="legit-official-site\/#creator-websites"/);
+ assert.doesNotMatch(home,/(?:francine-marie-bautista-senz-founder|fmb-founder)[^"'<>]*\.(?:jpg|png|webp)/i);
+ assert.match(contents.get('about.html'),/francine-marie-bautista-senz-founder\.jpg/);
+ assert.match(rental,/This is a portfolio with an inquiry path, not instant booking/);
+ assert.match(rental,/Fan subscriptions, checkout and a custom domain are not included/);
+});
+
+test('rental pricing and guide keep a direct email option alongside the existing request path', () => {
+ const rental=contents.get('legit-official-site/index.html');
+ for (const section of ['rental-quote','find-my-setup']) {
+  const start=rental.indexOf('id="'+section+'"');
+  assert.ok(start>=0,section);
+  const html=rental.slice(start,rental.indexOf('</section>',start));
+  assert.match(html,/href="mailto:info\.senz\.pr@gmail\.com"/);
+  assert.match(html,/href="\.\.\/contact\.html\?interest=Legit%20Official%20Site"/);
+ }
+});
