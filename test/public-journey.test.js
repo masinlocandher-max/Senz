@@ -80,6 +80,14 @@ test('the visible software FAQ and its search markup agree about products, avail
   const answer = visible.find(([q])=>q.includes('request a SENZ software product'))[1];
   assert.match(answer,/13 software products/);
   assert.match(answer,/confirm availability/);
+  const pricingAnswer = visible.find(([q]) => q === 'How much does SENZ charge?')[1];
+  assert.ok(catalog.products.every(p => p.pricePhp === null), 'recheck FAQ copy when published prices change');
+  assert.match(pricingAnswer, /product, number of users, setup and any custom work/);
+  assert.match(pricingAnswer, /does not calculate a final price or take payment/);
+  assert.match(pricingAnswer, /confirms availability, the quote and the activation date before requesting payment/);
+  assert.match(read('digital-products.html'), /Selection summary only until approved prices are published/);
+  assert.match(read('purchase.html'), /This request does not take payment or create a subscription/);
+
   assert.doesNotMatch(html,/all fifteen|all 15 products|products are for sale/i);
   assert.ok(!markup(read('index.html')).some(x=>x['@type']==='FAQPage'));
   for (const file of ['index.html','about.html','faq.html','services.html']) {
