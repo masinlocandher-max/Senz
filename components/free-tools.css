@@ -1,0 +1,100 @@
+/* SENZ public utilities. Scoped here so the public catalog and inquiry forms stay unchanged. */
+.senz-free-tools #main-content { background:#fbfcff; color:var(--senz-ink); }
+.senz-free-tools [hidden] { display:none !important; }
+.ft-shell { width:min(1120px,calc(100% - 72px)); margin-inline:auto; }
+.ft-hero { background:#fff; border-bottom:1px solid var(--senz-line); padding:66px 0 52px; }
+.ft-hero h1,.ft-work-heading h2 { margin:0; font-size:clamp(36px,5.7vw,70px); line-height:1.02; letter-spacing:-.065em; overflow-wrap:anywhere; }
+.ft-hero h1::before,.ft-work-heading h2::before { content:""; display:block; width:44px; height:3px; margin-bottom:24px; background:var(--senz-blue); }
+.ft-hero p,.ft-work-heading p { max-width:630px; margin:20px 0 0; color:var(--senz-muted); font-size:clamp(16px,1.5vw,19px); line-height:1.6; }
+.ft-hero .ft-notes { display:flex; gap:8px 24px; flex-wrap:wrap; font-size:13px; margin-top:25px; color:var(--senz-ink); }
+.ft-notes span { padding-left:13px; position:relative; }
+.ft-notes span::before { content:""; width:5px; height:5px; position:absolute; top:.64em; left:0; background:var(--senz-blue); }
+.ft-directory { padding-block:26px 46px; }
+.ft-group { display:grid; grid-template-columns:minmax(160px,1fr) minmax(0,3fr); gap:clamp(20px,5vw,65px); padding:36px 0; }
+.ft-group+.ft-group { border-top:1px solid var(--senz-line); }
+.ft-group-label h2,.ft-help h2,.ft-result h2 { margin:0; font-size:clamp(22px,3vw,34px); line-height:1.13; letter-spacing:-.043em; }
+.ft-group-label p,.ft-help p { color:var(--senz-muted); font-size:15px; line-height:1.55; margin:8px 0 0; }
+.ft-tool-list { list-style:none; padding:0; margin:0; border:1px solid var(--senz-line); background:#fff; border-radius:5px; }
+.ft-tool-list li+li { border-top:1px solid var(--senz-line); }
+.ft-tool-list a { min-width:0; padding:16px 20px; min-height:72px; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; text-decoration:none; color:var(--senz-ink); transition:background .18s ease; }
+.ft-tool-list a:hover { background:#edf3ff; }
+.senz-free-tools #main-content :is(a,button,input,textarea,select,[tabindex="0"]):focus-visible { outline:3px solid var(--senz-blue); outline-offset:3px; }
+.ft-tool-text { display:grid; gap:5px; }
+.ft-tool-text strong { font-size:16px; font-weight:650; line-height:1.3; }
+.ft-tool-text span { color:var(--senz-muted); font-size:14px; line-height:1.42; }
+.ft-format { color:#244479; font-size:11px; font-weight:700; letter-spacing:.045em; border:1px solid #d5e0f0; padding:5px 8px; border-radius:3px; }
+.ft-help { display:grid; grid-template-columns:1fr auto; align-items:center; gap:22px; padding-block:32px 48px; border-top:1px solid var(--senz-line); }
+.ft-help p { max-width:600px; }
+.ft-workspace { padding-block:28px 42px; scroll-margin-top:82px; }
+.ft-back { display:inline-flex; align-items:center; min-height:44px; color:#12449c; text-underline-offset:4px; font-size:14px; }
+.ft-work-heading { margin:18px 0 28px; }
+.ft-work-heading h2 { font-size:clamp(32px,5vw,56px); }
+.ft-work-heading h2::before { margin-bottom:17px; }
+.ft-work-heading p { margin-top:12px; font-size:16px; }
+.ft-form,.ft-result { background:#fff; border:1px solid var(--senz-line); border-radius:5px; padding:clamp(16px,3vw,32px); min-width:0; }
+.ft-form fieldset { margin:0; border:0; min-width:0; padding:0; }
+.ft-form legend,.ft-subheading { color:var(--senz-ink); font-weight:650; font-size:18px; letter-spacing:-.02em; padding:0; margin:0 0 14px; }
+.ft-actions { display:flex; gap:8px 12px; flex-wrap:wrap; align-items:center; }
+.senz-free-tools button.ft-button { box-sizing:border-box; display:inline-flex; min-height:44px; width:auto; align-items:center; justify-content:center; padding:10px 15px; border:1px solid #aebdda; border-radius:4px; color:var(--senz-ink); background:#fff; font:600 14px/1.24 var(--senz-font); cursor:pointer; }
+.senz-free-tools button.ft-button:hover { border-color:var(--senz-blue); background:#edf3ff; }
+.senz-free-tools button.ft-button-primary { color:#fff; background:var(--senz-blue); border-color:var(--senz-blue); }
+.senz-free-tools button.ft-button-primary:hover { color:#fff; background:#0031c7; border-color:#0031c7; }
+.senz-free-tools button.ft-button:disabled { opacity:.62; cursor:wait; }
+.ft-form .ft-intro { color:var(--senz-muted); margin:12px 0 22px; font-size:14px; line-height:1.5; }
+.ft-form .ft-field-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.ft-form .ft-field-grid+.ft-repeater,.ft-form .ft-repeater,.ft-form .ft-form-end { margin-top:24px; }
+.ft-form .ft-full { grid-column:1 / -1; }
+.ft-form .ft-field { display:grid; align-content:start; gap:6px; min-width:0; }
+.ft-form .ft-field label { font-size:14px; font-weight:620; line-height:1.45; }
+.ft-form .ft-field :is(input,select,textarea) { display:block; width:100%; max-width:100%; min-width:0; box-sizing:border-box; padding:10px 11px; border:1px solid #aebdda; border-radius:4px; background:#fff; color:var(--senz-ink); font:400 16px/1.4 var(--senz-font); min-height:44px; margin:0; }
+.ft-form .ft-field textarea { min-height:84px; resize:vertical; }
+.ft-form .ft-field input[type=file] { font-size:13px; padding:7px; }
+.ft-form .ft-field input[type=file]::file-selector-button { padding:6px 10px; margin-right:6px; font:600 13px/1.4 var(--senz-font); color:#173457; border:1px solid #afbed5; border-radius:3px; background:#edf3ff; }
+.ft-form .ft-field .ft-csv-text { font:400 14px/1.5 ui-monospace,Consolas,monospace; min-height:115px; }
+.ft-input-help,.ft-caption,.ft-browser-note { color:var(--senz-muted); font-size:13px; line-height:1.5; margin:0; overflow-wrap:anywhere; }
+.ft-form .ft-csv-card { border:1px solid var(--senz-line); border-radius:4px; padding:14px; }
+.ft-form .ft-csv-card legend { font-size:15px; margin:0; }
+.ft-form .ft-csv-card .ft-field+.ft-field { margin-top:12px; }
+.ft-form .ft-repeat-list { display:grid; gap:12px; margin-bottom:12px; }
+.ft-form .ft-repeat-card { border:1px solid var(--senz-line); border-radius:4px; padding:14px; }
+.ft-repeat-card legend { margin:0; font-size:14px; }
+.ft-remove { margin-top:12px; }
+.ft-error { color:#88282e; font-size:14px; line-height:1.45; margin:0 0 12px; overflow-wrap:anywhere; }
+.ft-result { margin-top:24px; scroll-margin-top:108px; }
+.ft-result .ft-result-main { margin-top:20px; }
+.ft-result h3 { margin:23px 0 8px; font-size:17px; letter-spacing:-.018em; }
+.ft-result :is(dd,p,td,th) { overflow-wrap:anywhere; }
+.ft-result dl { display:grid; grid-template-columns:minmax(100px,1fr) minmax(0,3fr); margin:0; }
+.ft-result :is(dt,dd) { border-bottom:1px solid var(--senz-line); margin:0; padding:8px 9px; font-size:14px; line-height:1.45; }
+.ft-result dt { font-weight:650; padding-left:0; }
+.ft-result dd { white-space:pre-wrap; }
+.ft-scroll-table { max-width:100%; overflow:auto; }
+.ft-result table { width:100%; border-collapse:collapse; font-size:14px; min-width:440px; }
+.ft-result :is(th,td) { text-align:left; vertical-align:top; border-bottom:1px solid var(--senz-line); padding:9px 10px; line-height:1.4; white-space:pre-wrap; }
+.ft-result th { background:#edf3ff; font-weight:650; }
+.ft-result .ft-caption { margin:12px 0; }
+.ft-result .ft-actions { margin-top:16px; }
+@media (max-width:700px) {
+  .ft-shell { width:calc(100% - 32px); }
+  .ft-hero { padding:42px 0 34px; }
+  .ft-directory { padding-block:14px 26px; }
+  .ft-group,.ft-help { grid-template-columns:minmax(0,1fr); gap:14px; padding-block:25px; }
+  .ft-help a { justify-self:start; }
+  .ft-tool-list a { padding:13px 12px; }
+  .ft-form .ft-field-grid { grid-template-columns:minmax(0,1fr); }
+  .ft-result dl { grid-template-columns:minmax(86px,1fr) minmax(0,2fr); }
+}
+@media (prefers-reduced-motion:reduce) { .ft-tool-list a { transition:none; } }
+@media print {
+  @page { margin:15mm; }
+  .senz-free-tools :is(.senz-global-header,.senz-global-footer,.senz-skip,.senz-reading-progress,#tools-directory,.ft-back,.ft-work-heading,#tool-content,.ft-help,.ft-actions,.ft-caption) { display:none !important; }
+  .senz-free-tools #main-content,.ft-result { background:#fff; color:#000; }
+  .ft-shell { width:100%; }
+  .ft-workspace,.ft-result { border:0; padding:0; margin:0; }
+  .ft-scroll-table { overflow:visible; }
+  .ft-result table { min-width:0; font-size:11px; }
+  .ft-result :is(th,td) { padding:6px; }
+  .ft-result thead { display:table-header-group; }
+  .ft-result tr,.ft-result h3 { break-inside:avoid; }
+  .ft-result h3 { break-after:avoid; }
+}

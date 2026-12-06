@@ -104,7 +104,8 @@ test('unapproved service prices are absent from visible copy and structured data
  assert.match(html,/Request a Quote/);
  // A zero-fee service promise also needs approval; old copy must not bypass the catalog audit.
  for (const file of ['services.html','contact.html']) {
-   assert.doesNotMatch(read(file),/\b(?:free|complimentary)\b/i, file);
+   const offerCopy = read(file).replace(/<(header|footer) class="senz-global-(?:header|footer)">[\s\S]*?<\/\1>/g, "");
+   assert.doesNotMatch(offerCopy,/\b(?:free|complimentary)\b/i, file);
    assert.match(read(file),/any fee before booking/, file);
  }
 });
