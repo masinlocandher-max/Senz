@@ -397,9 +397,15 @@ async function handleAgentRecommendation(req, res) {
 function safeStaticPath(urlPath) {
   let decoded;
   try { decoded = decodeURIComponent(urlPath); } catch { return null; }
-  const rel = ['/legit-official-site', '/legit-official-site/'].includes(decoded) ? 'legit-official-site/index.html' : decoded === '/' ? 'index.html' : decoded.replace(/^\/+/, '');
+  const nestedPages = {
+    '/legit-official-site': 'legit-official-site/index.html',
+    '/legit-official-site/': 'legit-official-site/index.html',
+    '/tools/daily-sales-check': 'tools/daily-sales-check/index.html',
+    '/tools/daily-sales-check/': 'tools/daily-sales-check/index.html'
+  };
+  const rel = nestedPages[decoded] || (decoded === '/' ? 'index.html' : decoded.replace(/^\/+/, ''));
   if (rel.split(/[\\/]/).some(p => p.startsWith('.') || p === '..')) return null;
-  const publicRoot = /^[^/]+\.(html|txt|xml)$/.test(rel) || rel === 'function.json' || rel === 'legit-official-site/index.html';
+  const publicRoot = /^[^/]+\.(html|txt|xml)$/.test(rel) || rel === 'function.json' || Object.values(nestedPages).includes(rel);
   const publicAsset = /^(assets|components|products)\//.test(rel) && /\.(html|css|js|json|png|jpg|jpeg|webp|svg|ico|mp3|mp4)$/.test(rel);
   const publicFont = /^assets\/fonts\/[\w-]+\.(woff2|txt)$/.test(rel);
   if (!publicRoot && !publicAsset && !publicFont) return null;

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'..');
-const pages=['legit-official-site/index.html',...fs.readdirSync(root).filter(x=>x.endsWith('.html')),...fs.readdirSync(root+'/products').map(x=>'products/'+x)];
+const pages=['legit-official-site/index.html','tools/daily-sales-check/index.html',...fs.readdirSync(root).filter(x=>x.endsWith('.html')),...fs.readdirSync(root+'/products').map(x=>'products/'+x)];
 const sitemap=fs.readFileSync(root+'/sitemap.xml','utf8');
 const contents=new Map(pages.map(file=>[file,fs.readFileSync(root+'/'+file,'utf8')]));
 test('every public page has a unique title, description, one heading and canonical sitemap entry',()=>{

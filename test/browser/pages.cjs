@@ -20,7 +20,7 @@ async function main() {
 
   const pages = fs.readdirSync(siteDir).filter((n) => n.endsWith('.html'))
     .concat(fs.readdirSync(path.join(siteDir, 'products')).filter((n) => n.endsWith('.html')).map((n) => `products/${n}`));
-  pages.push('legit-official-site/');
+  pages.push('legit-official-site/', 'tools/daily-sales-check/');
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined});
   const problems = [];
   const external = new Set();
@@ -86,7 +86,7 @@ async function main() {
         anchorIds.set(`/${name}`, new Set(info.ids));
         if (name === 'index.html') anchorIds.set('/', new Set(info.ids));
         for (const l of info.links) { const arr = linkTargets.get(l) || []; arr.push(name); linkTargets.set(l, arr); }
-        await page.addScriptTag({ content: axeSource });
+        await page.evaluate(axeSource);
         const axe = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] })).violations
           .map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length, target: v.nodes[0]?.target?.join(' ') })));
         for (const v of axe) note(name, width, `axe ${v.impact}`, `${v.id} x${v.n} ${v.target}`);

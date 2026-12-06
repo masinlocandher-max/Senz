@@ -224,8 +224,8 @@ test('public server exposes pages and assets, not application source or credenti
  assert.equal(font.headers.get('content-type'), 'font/woff2');
  assert.equal(Buffer.from(await font.arrayBuffer()).toString('ascii', 0, 4), 'wOF2');
  assert.equal((await fetch(apiUrl+'/assets/fonts/Montserrat-OFL.txt')).status, 200);
- for(const path of ['/server.js','/package.json','/.env','/.git/config','/test/server.test.js','/components/%2e%2e/server.js'])assert.notEqual((await fetch(apiUrl+path)).status,200,path);
- for(const path of ['/','/purchase.html','/products/qr-menu.html','/components/purchase.js','/components/product-catalog.json','/robots.txt','/sitemap.xml'])assert.equal((await fetch(apiUrl+path)).status,200,path);
+ for(const path of ['/server.js','/package.json','/.env','/.git/config','/test/server.test.js','/components/%2e%2e/server.js','/tools/private/index.html'])assert.notEqual((await fetch(apiUrl+path)).status,200,path);
+ for(const path of ['/','/purchase.html','/products/qr-menu.html','/components/purchase.js','/components/product-catalog.json','/robots.txt','/sitemap.xml','/tools/daily-sales-check','/tools/daily-sales-check/','/components/books-math.js'])assert.equal((await fetch(apiUrl+path)).status,200,path);
  const head=await fetch(apiUrl+'/purchase.html',{method:'HEAD'});assert.equal(head.status,200);assert.equal(await head.text(),'');
 });
 

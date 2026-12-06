@@ -45,7 +45,7 @@ if (!home.includes('components/home.css')) home = home.replace('</head>', '<link
 save('index.html', home);
 
 // Regeneration also keeps hand-authored service pages, guides and product pages on the same navigation.
-const publicPages = fs.readdirSync(root).filter(name => name.endsWith('.html'))
+const publicPages = ['tools/daily-sales-check/index.html', ...fs.readdirSync(root).filter(name => name.endsWith('.html'))]
   .concat(fs.readdirSync(path.join(root, 'products')).filter(name => name.endsWith('.html')).map(name => 'products/' + name));
 for (const file of publicPages) {
   const original = fs.readFileSync(path.join(root, file), 'utf8');

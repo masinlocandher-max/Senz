@@ -9,14 +9,14 @@ const axeSource = fs.readFileSync(axePath, 'utf8');
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${server.address().port}`;
   const pages = fs.readdirSync(siteDir).filter((n) => n.endsWith('.html')).concat(fs.readdirSync('products').map((n) => `products/${n}`));
-  pages.push('legit-official-site/');
+  pages.push('legit-official-site/', 'tools/daily-sales-check/');
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined});
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const problems = [];
   for (const name of pages) {
     const page = await ctx.newPage();
     await page.goto(`${base}/${name}`, { waitUntil: 'load' });
-    await page.addScriptTag({ content: axeSource });
+    await page.evaluate(axeSource);
     const v = await page.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a','wcag2aa','wcag21a','wcag21aa'] })).violations.map((x) => `${x.impact} ${x.id} x${x.nodes.length} ${x.nodes[0].target.join(' ')}`));
     v.forEach((d) => problems.push(`${name}: axe ${d}`));
     // Mobile menu: a visible toggle must open a menu with visible links, and close again.

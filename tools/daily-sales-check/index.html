@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Daily Sales Check | SENZ Books Philippines</title>
+  <meta name="description" content="Compare one day of recorded sales with the drawer count and confirmed GCash, Maya and bank credits. Free, no account, and nothing sent to SENZ.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://www.senzpr.com/tools/daily-sales-check/">
+  <meta property="og:title" content="Daily Sales Check | SENZ Books">
+  <meta property="og:description" content="See what came in and what needs a check at the end of the day.">
+  <meta property="og:url" content="https://www.senzpr.com/tools/daily-sales-check/">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#010522">
+  <link rel="icon" href="../../assets/senz-original-mark.png">
+  <link rel="stylesheet" href="../../components/approved-pages.css">
+  <link rel="stylesheet" href="../../components/senz-system.css">
+  <link rel="stylesheet" href="../../components/daily-sales-check.css?v=1">
+<link rel="stylesheet" href="../../components/navigation.css?v=20261102-organized-v1">
+<link rel="stylesheet" href="../../components/experience.css?v=20261102-organized-v1">
+<link rel="stylesheet" href="../../components/signature.css?v=20261102-organized-v1">
+<link rel="stylesheet" href="../../components/controls.css?v=20261102-glass-v2">
+</head>
+<body class="senz-unified senz-daily-sales">
+  <a class="senz-skip" href="#main-content">Skip to content</a>
+  <header class="senz-global-header"><div class="senz-global-inner"><a class="senz-lockup" href="../../index.html"><img src="../../assets/senz-original-mark.png" width="48" height="48" alt=""><span><strong>SENZ</strong><small><span class="brand-descriptor">Strategic Communications &amp; Digital Solutions</span>An FMB&amp;CO brand</small></span></a><nav class="senz-global-nav" id="primary-navigation" aria-label="Main navigation"><a href="../../services.html">Communications</a><a href="../../legit-official-site/">Website rental</a><a href="../../digital-products.html">Digital products</a><a href="../../free-tools.html" aria-current="page">Free tools</a><a href="../../partner-program.html">Partners</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a><a class="senz-mobile-start" href="../../get-started.html">Get Started</a></nav><a class="senz-client-access" href="../../client-access.html">Client access</a><a class="senz-start" href="../../get-started.html">Get Started</a><button class="senz-menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" hidden>Menu</button></div></header>
+  <main id="main-content">
+    <section class="dsc-hero" aria-labelledby="sales-title">
+      <div class="dsc-shell">
+        <a class="dsc-back" href="../../free-tools.html">All free tools</a>
+        <h1 id="sales-title">Daily Sales Check</h1>
+        <p>Compare what you sold with what came in. Start with one day from your POS, notebook, or spreadsheet.</p>
+        <ul class="dsc-promises" aria-label="How this tool works">
+          <li>Free, with no account</li>
+          <li>Amounts and notes stay on this page</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="dsc-shell dsc-layout">
+      <section class="dsc-card dsc-inputs" aria-labelledby="sales-input-title">
+        <div class="dsc-card-heading">
+          <h2 id="sales-input-title">Enter one day’s totals</h2>
+          <p id="sales-input-help">In Philippine pesos. Leave unknown amounts blank. Use 0 only when you know the amount was zero.</p>
+        </div>
+        <div class="dsc-actions">
+          <button id="sales-sample" class="dsc-button" type="button" disabled>Try a sample</button>
+          <button id="sales-reset" class="dsc-button dsc-quiet" type="button" disabled>Clear all</button>
+        </div>
+        <noscript><p class="dsc-alert">Enable JavaScript to use the calculator on this page.</p></noscript>
+        <p id="sales-load-error" class="dsc-alert" role="alert" hidden>The calculator did not load. Refresh the page to try again.</p>
+        <p id="sales-mode" class="dsc-sample-note" role="status" hidden>Sample totals only. Clear them before entering your own numbers.</p>
+        <form id="daily-sales-form" autocomplete="off" aria-describedby="sales-input-help">
+          <div id="sales-channels" class="dsc-channels"></div>
+          <p id="sales-error" class="dsc-alert" role="alert" hidden></p>
+          <div class="dsc-actions">
+            <button id="sales-check" class="dsc-button dsc-primary" type="submit" disabled>Check my totals</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="dsc-card dsc-result" aria-labelledby="sales-result-title">
+        <div class="dsc-card-heading">
+          <h2 id="sales-result-title" tabindex="-1">Your daily check</h2>
+          <p id="sales-result-instruction">Add the totals you know, then check each payment channel.</p>
+        </div>
+        <div id="sales-result-body" hidden>
+          <p id="sales-analysis" class="dsc-analysis" role="status"></p>
+          <ul id="sales-results" class="dsc-result-list"></ul>
+          <p class="dsc-result-note">Matched means the amounts you entered agree. SENZ does not check your wallet, bank, or drawer independently.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="dsc-shell dsc-next" aria-labelledby="sales-next-title">
+      <div>
+        <h2 id="sales-next-title">Need a record for every day?</h2>
+        <p>The private SENZ Books pilot is designed for saved history and monthly CSV exports. The free check does not save or transfer these entries.</p>
+      </div>
+      <a class="button secondary" id="sales-pilot-link" href="https://app.senzpr.com/books" rel="noreferrer">SENZ App pilot access</a>
+    </section>
+    <p class="dsc-shell dsc-disclaimer">Use this as an end-of-day check. It is not a replacement for official books or filings.</p>
+  </main>
+  <footer class="senz-global-footer"><div class="senz-footer-inner"><div><a class="senz-lockup" href="../../index.html"><img src="../../assets/senz-original-mark.png" width="48" height="48" alt=""><span><strong>SENZ</strong><small><span class="brand-descriptor">Strategic Communications &amp; Digital Solutions</span>An FMB&amp;CO brand</small></span></a><p>Influence Through Clarity.</p></div><div><h2>Work with SENZ</h2><nav aria-label="Services and software"><a href="../../client-access.html">Client access &amp; app installation</a><a href="../../get-started.html">Find a solution</a><a href="../../services.html">Strategic communications</a><a href="../../legit-official-site/">Website rental</a><a href="../../digital-products.html">Digital products &amp; pricing</a><a href="../../contact.html">Discuss a project</a><a href="mailto:info.senz.pr@gmail.com">info.senz.pr@gmail.com</a></nav></div><div><h2>About SENZ</h2><nav aria-label="Company and resources"><a href="../../partner-program.html">Partner Program</a><a href="../../careers.html">Creative Network</a><a href="../../free-tools.html">Free business tools</a><a href="../../answers.html">Communications guides</a><a href="../../faq.html">Frequently asked questions</a><a href="../../privacy.html">Privacy</a><a href="../../terms.html">Terms</a></nav></div></div><div class="senz-footer-bottom"><span>© 2026 SENZ. An FMB&amp;CO brand.</span></div></footer>
+  <script src="../../components/books-math.js?v=1" defer></script>
+  <script src="../../components/daily-sales-check.js?v=1" defer></script>
+<script src="../../components/navigation.js?v=20261102-organized-v1" defer></script>
+<script src="../../components/signature-motion.js?v=20261102-editorial-v2" defer></script>
+</body>
+</html>
