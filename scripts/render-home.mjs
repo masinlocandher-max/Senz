@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { creatorQuote, quoteEmail } from './request-quote.mjs';
+import { quoteEmail } from './request-quote.mjs';
 const content = JSON.parse(fs.readFileSync(new URL('../components/home-content.json', import.meta.url), 'utf8'));
 const esc = s => String(s).replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const paths = {
@@ -41,7 +41,7 @@ function renderPromotion() {
   const panels = [
     ['01 / FOR CONTENT CREATORS', 'Website rental for content creators',
       'One link for your best work, brand deals and booking inquiries.',
-      creatorQuote, 'See what’s included', 'legit-official-site/#creator-websites',
+      'legit-official-site/#creator-websites', 'Browse digital products', 'digital-products.html',
       'Mara Reyes', 'Creator portfolio', 'Selected work', 'Brand inquiries', 'Fictional website example'],
     ['02 / FOR SHOPS & CAFÉS', 'A POS setup for your business',
       'Plan how you’ll record counter sales, track stock and check daily totals.',
@@ -69,7 +69,7 @@ function renderPromotion() {
           return `<article class="home-promo-slide" aria-labelledby="promo-title-${i}">
             <div class="home-promo-copy"><p class="home-promo-kicker">${label}</p><${heading} id="promo-title-${i}">${title}</${heading}>
             <p class="home-promo-description">${description}</p>
-            <div class="button-row">${cta('Request a quote', quote)}${textLink(more, href)}</div>
+            <div class="button-row">${cta(i === 0 ? 'Explore creator website rental' : 'Request a quote', quote)}${textLink(more, href)}</div>
             <p class="home-promo-note">By quotation. ${i === 1 ? 'Scope and availability review only. Not available for purchase.' : 'Scope, fees and availability are confirmed before you commit.'}</p></div>
             <div class="home-promo-visual" aria-hidden="true"><div class="home-promo-mock"><div class="home-promo-mock-bar"><i></i><i></i><i></i></div>
             <p>${mockLabel}</p><strong>${mockTitle}</strong><span>${mockOne}</span><span>${mockTwo} ${arrow}</span></div><small>${mockNote}</small></div>

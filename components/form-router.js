@@ -2,7 +2,7 @@
   const DESTINATION_EMAIL = "info.senz.pr@gmail.com";
   const REQUEST_TIMEOUT_MS = 20000;
   const CONSULTATION_PENDING_MESSAGE = "Thank you. Your consultation request has been received. SENZ will review your preferred schedule and confirm by email before anything is added to a calendar.";
-  const ERROR_MESSAGE = `We could not submit your request. Please try again or email ${DESTINATION_EMAIL}.`;
+  const ERROR_MESSAGE = `We could not confirm submission. Your entries are still here.`;
 
   const routeByKind = {
     product: () => window["CONTACT_FORM_ENDPOINT"] || defaultInquiryEndpoint(),
@@ -159,13 +159,19 @@
     if (formKind === "consultation") return CONSULTATION_PENDING_MESSAGE;
     if (formKind === "creative-pool") return "Thank you. Your profile has been received. SENZ will review it for relevant project-based opportunities.";
     if (formKind === "partner") return "Thank you. Your Partner Program application has been received. SENZ will review your business fit and reply by email. Applying does not create a membership or require payment.";
-    return "Thank you. Your request has been received. SENZ will review the commercial fit and respond by email with the strongest next step.";
+    return "Your inquiry was accepted for delivery. SENZ will review your brief and reply by email.";
   }
 
   function setStatus(statusEl, state, message) {
     if (!statusEl) return;
     statusEl.dataset.state = state;
     statusEl.textContent = message;
+    if (state === 'error') {
+      const email = document.createElement('a');
+      email.href = 'mailto:' + DESTINATION_EMAIL;
+      email.textContent = DESTINATION_EMAIL;
+      statusEl.append(' Email SENZ directly at ', email, '.');
+    }
   }
 
   async function submit(form, statusEl) {
@@ -217,7 +223,7 @@
     } catch (reason) {
       console.warn("SENZ form submission failed.", reason);
       const message = reason?.name === "AbortError"
-        ? `The request timed out. Please try again or email ${DESTINATION_EMAIL}.`
+        ? `The request timed out before confirmation. Your entries are still here.`
         : ERROR_MESSAGE;
       setStatus(statusEl, "error", message);
       return { ok: false, reason };
