@@ -84,13 +84,14 @@ const { server } = require('../../server.js');
       await form.locator('[name=name]').fill('Sample creator');
       await form.locator('[name=email]').fill('creator@example.test');
       await form.locator('[name=message]').fill('Please quote a portfolio for my artwork.');
+      await form.locator('.inquiry-options summary').click();
       await form.locator('[name=timeline]').selectOption('Exploring only');
       await form.locator('[name=budget]').selectOption('Not sure yet');
       await form.locator('[name=privacyConsent]').check();
       await page.route('**/api/inquiries', route => route.fulfill({status:502, json:{ok:false}}));
       await page.getByRole('button', {name:'Request my quote'}).click();
       const status = form.locator('[role=status]');
-      await status.locator('a[href="mailto:info.senz.pr@gmail.com"]').waitFor();
+      await status.locator('a[href="mailto:info.senz.pr@gmail.com?subject=SENZ%20inquiry"]').waitFor();
       assert.equal(await form.locator('[name=name]').inputValue(), 'Sample creator');
       await page.route('**/api/inquiries', route => route.fulfill({status:201, json:{ok:true,id:'LOCAL-QA'}}));
       await page.getByRole('button', {name:'Request my quote'}).click();
@@ -108,6 +109,50 @@ const { server } = require('../../server.js');
       }
       assert.equal(await page.locator('.catalog-item').count(),13);
       assert.equal(await page.getByRole('link', {name:/buy now|checkout/i}).count(), 0);
+      const desk = page.locator('#booking-desk');
+      assert.match(await desk.innerText(), /Fictional inquiry/);
+      if (process.env.SENZ_QA_SCREENS && width === 390) {
+        await desk.screenshot({path:process.env.SENZ_QA_SCREENS + '/booking-desk-sample.png'});
+      }
+      await desk.getByRole('link',{name:'Ask about Booking Desk'}).click();
+      await page.getByRole('heading',{name:'Ask about Booking Desk',exact:true}).waitFor();
+      assert.equal(await form.locator('[name=inquiryType]').inputValue(), 'Booking Desk');
+      if (process.env.SENZ_QA_SCREENS && width === 390) {
+        await page.locator('#quote-request').screenshot({path:process.env.SENZ_QA_SCREENS + '/booking-desk-inquiry.png'});
+      }
+      const brief = 'Please explain how to organize event inquiries.';
+      await form.locator('[name=name]').fill('Sample Visitor');
+      await form.locator('[name=email]').fill('sample@example.test');
+      await form.locator('[name=message]').fill(brief);
+      await form.locator('[name=privacyConsent]').check();
+      // Simulate an expired request without contacting a delivery provider.
+      await page.evaluate(() => {
+        const original = window.fetch;
+        window.fetch = (url, options) => {
+          if (options?.method !== 'POST') return original(url, options);
+          window.testInquiryPosts = (window.testInquiryPosts || 0) + 1;
+          return Promise.reject(new DOMException('Test timeout', 'AbortError'));
+        };
+      });
+      await form.getByRole('button',{name:'Send inquiry'}).click();
+      await page.getByText(/timed out before confirmation/).waitFor();
+      await form.getByText('Review or copy my brief').click();
+      const review = form.locator('.inquiry-review textarea');
+      if (width === 390) {
+        await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+        const issues = await page.evaluate(async () => (await axe.run('#quote-request', {
+          runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa']
+        })).violations.map(v => v.id));
+        assert.deepEqual(issues, []);
+      }
+      assert.match(await review.inputValue(), /Topic: Booking Desk/);
+      assert.ok((await review.inputValue()).includes(brief));
+      await page.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:base});
+      await form.getByRole('button',{name:'Copy brief'}).click();
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()),await review.inputValue());
+      assert.equal(await status.locator('a').getAttribute('href'),'mailto:info.senz.pr@gmail.com?subject=SENZ%20inquiry');
+      assert.equal(await page.evaluate(() => window.testInquiryPosts),1);
+      await page.goBack();
       const checkoutAttempts = [];
       await page.route('**/*', route => {
         const request = route.request();

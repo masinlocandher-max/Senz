@@ -72,7 +72,7 @@ const personas = [
      assert.match(await page.locator('[name=message]').inputValue(),new RegExp(name));
      await page.locator('input[name=name]').fill('Website QA Visitor');
      await page.locator('input[name=email]').fill('website-qa@example.com');
-     await page.locator('[name=timeline]').selectOption('Exploring only');
+     await page.locator('.inquiry-options summary').click(); await page.locator('[name=timeline]').selectOption('Exploring only');
      assert.equal(await page.locator('[name=budget]').getAttribute('required'),null);
      assert.equal(await page.locator('[name=organization]').getAttribute('required'),null);
      await page.locator('input[name=privacyConsent]').check();
@@ -86,7 +86,7 @@ const personas = [
     await page.goto(base+'/contact.html?interest=Legit%20Official%20Site');
     await page.locator('input[name=name]').fill('Delivery failure QA');await page.locator('input[name=email]').fill('qa@example.com');
     await page.waitForSelector('.los-contact-summary');
-    await page.locator('[name=timeline]').selectOption('Exploring only');
+    await page.locator('.inquiry-options summary').click(); await page.locator('[name=timeline]').selectOption('Exploring only');
     await page.locator('[name=message]').fill('Test only: prepare a personal website.');await page.locator('[name=privacyConsent]').check();
     await page.waitForTimeout(1300);await page.locator('form[data-senz-form] button[type=submit]').click();
     await page.waitForFunction(()=>/could not confirm submission/.test(document.querySelector('form[data-senz-form] .form-status,form[data-senz-form] .status')?.textContent||''));

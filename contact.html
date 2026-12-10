@@ -37,30 +37,29 @@
         <div class="hero-text">
           <span class="kicker">Start with clarity</span>
           <h1>Talk to SENZ about your project.</h1>
-          <p class="lead">Tell us who you want to reach, what needs to change and when you want to begin. For software pricing and seat requests, use the <a href="digital-products.html">product catalog</a>.</p>
-          <div class="trust-row">
-            <div class="trust-item"><div class="icon"><svg viewBox="0 0 64 64"><path d="M14 18h36v26H26L14 54z"/></svg></div><h3>Human Review</h3><p>Every inquiry is reviewed before a recommendation is made.</p></div>
-            <div class="trust-item"><div class="icon"><svg viewBox="0 0 64 64"><path d="M32 8 52 16v14c0 13-8 22-20 26-12-4-20-13-20-26V16z"/><path d="m22 32 7 7 14-15"/></svg></div><h3>No Forced Package</h3><p>SENZ recommends the smallest scope that can realistically solve the priority problem.</p></div>
-            <div class="trust-item"><div class="icon"><svg viewBox="0 0 64 64"><circle cx="20" cy="28" r="8"/><circle cx="44" cy="28" r="8"/><path d="M8 52c2-10 22-10 24 0M32 52c2-10 22-10 24 0"/></svg></div><h3>Clear Commercial Fit</h3><p>Timing and investment range help us avoid wasting your time with an unrealistic proposal.</p></div>
-          </div>
+          <p class="lead">Tell us what you want to do. We’ll review your brief and reply by email.</p>
+
         </div>
 
         <div class="form-panel" id="quote-request">
           <span class="mini-label">Project inquiry</span>
           <h2>Send your project brief</h2>
-          <p class="body-copy">SENZ reviews the brief and replies by email. For a Digital Presence &amp; Authority Check, request an initial consultation. SENZ confirms the scope, timing and any fee before booking.</p>
+          <p class="body-copy">A few sentences about your goal are enough to start. We confirm any fee before booking.</p>
           <form method="post" class="form-grid" data-senz-form data-form-kind="general">
+            <label class="full">What would you like to do? *<select name="inquiryType" required><option value="">Choose a goal</option><option value="Booking Desk">Ask about Booking Desk</option><option value="Digital Presence &amp; Authority Check">Review my current online presence</option><option value="Focused Implementation">Launch a specific project</option><option value="Digital Presence">Build a website or online profile</option><option value="Visibility &amp; Reputation">Improve my publicity or reputation</option><option value="Digital Operations">Organize my business operations</option><option value="SENZ Digital Authority System">Plan my digital presence</option><option value="Ongoing Growth Support">Get ongoing support</option><option value="Partnership or Media Inquiry">Discuss a partnership or media request</option><option value="Not sure yet">Help me choose</option></select></label>
             <label class="full">Full Name *<input type="text" name="name" autocomplete="name" required /></label>
             <label class="full">Email Address *<input type="email" name="email" autocomplete="email" required /></label>
+            <label class="full">What are you trying to improve, fix, or launch? *<textarea name="message" rows="4" maxlength="3000" required></textarea></label>
+            <details class="full inquiry-options"><summary>Add project details (optional)</summary>
             <label>Business / Organization<input type="text" name="organization" /></label>
             <label>Your Role<input type="text" name="position" /></label>
             <label>Phone or Messenger<input type="text" name="phone" autocomplete="tel" /></label>
-            <label>What should we look at first? *<select name="inquiryType" required><option value="">Select a direction</option><option>Digital Presence &amp; Authority Check</option><option>Focused Implementation</option><option>Digital Presence</option><option>Visibility &amp; Reputation</option><option>Digital Operations</option><option>SENZ Digital Authority System</option><option>Ongoing Growth Support</option><option>Partnership or Media Inquiry</option><option>Not sure yet</option></select></label>
-            <label>When do you want to act? *<select name="timeline" required><option value="">Select timing</option><option>As soon as possible</option><option>Within 30 days</option><option>Within 1–3 months</option><option>Within 3–6 months</option><option>More than 6 months</option><option>Exploring only</option></select></label>
-            <label>Investment range *<select name="budget" required><option value="">Select a range</option><option>Below ₱25,000</option><option>₱25,000–₱54,999</option><option>₱55,000–₱94,999</option><option>₱95,000–₱179,999</option><option>₱180,000+</option><option>Monthly support / retainer</option><option>Not sure yet</option></select></label>
-            <label class="full">What are you trying to improve, fix, or launch? *<textarea name="message" rows="7" required></textarea></label>
+            <label>When do you want to act?<select name="timeline"><option value="">Select timing</option><option>As soon as possible</option><option>Within 30 days</option><option>Within 1–3 months</option><option>Within 3–6 months</option><option>More than 6 months</option><option>Exploring only</option></select></label>
+            <label>Investment range<select name="budget"><option value="">Select a range</option><option>Below ₱25,000</option><option>₱25,000–₱54,999</option><option>₱55,000–₱94,999</option><option>₱95,000–₱179,999</option><option>₱180,000+</option><option>Monthly support / retainer</option><option>Not sure yet</option></select></label>
+            </details>
             <label class="form-consent full"><input type="checkbox" name="privacyConsent" required /><span>I agree that SENZ may use the information I submit to review and respond to this inquiry. See the <a href="privacy.html">Privacy Notice</a>.</span></label>
             <button class="button primary" type="submit" disabled>Send inquiry</button><span class="required-note">* Required fields</span><span class="form-status full" role="status" aria-live="polite"></span>
+          <details class="full inquiry-review" hidden><summary>Review or copy my brief</summary><label>Your brief<textarea rows="7" readonly></textarea></label><button type="button" class="button secondary">Copy brief</button><span aria-live="polite"></span></details>
           <noscript><p>To send this inquiry, email <a href="mailto:info.senz.pr@gmail.com">info.senz.pr@gmail.com</a>.</p></noscript></form>
         </div>
       </div>
@@ -72,10 +71,10 @@
   </main>
 
   <footer class="senz-global-footer"><div class="senz-footer-inner"><div><a class="senz-lockup" href="index.html"><img src="assets/senz-original-mark.png" width="48" height="48" alt=""><span><strong>SENZ</strong><small><span class="brand-descriptor">Strategic Communications &amp; Digital Solutions</span>An FMB&amp;CO brand</small></span></a><p>Influence Through Clarity.</p></div><div><h2>Work with SENZ</h2><nav aria-label="Services and software"><a href="client-access.html">Client access &amp; app installation</a><a href="get-started.html">Find a solution</a><a href="services.html">Strategic communications</a><a href="legit-official-site/">Website rental</a><a href="digital-products.html">Digital products &amp; pricing</a><a href="contact.html">Discuss a project</a><a href="mailto:info.senz.pr@gmail.com">info.senz.pr@gmail.com</a></nav></div><div><h2>About SENZ</h2><nav aria-label="Company and resources"><a href="partner-program.html">Partner Program</a><a href="careers.html">Creative Network</a><a href="free-tools.html">Free business tools</a><a href="answers.html">Communications guides</a><a href="faq.html">Frequently asked questions</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></div></div><div class="senz-footer-bottom"><span>© 2026 SENZ. An FMB&amp;CO brand.</span></div></footer>
-  <script src="components/site-config.js?v=20260822-revenue-funnel"></script><script src="components/discovery-model.js?v=20261102-organized-v1"></script><script src="components/form-router.js?v=20261102-organized-v1"></script><script src="components/approved-pages.js?v=20261102-organized-v1"></script>
+  <script src="components/site-config.js?v=20260822-revenue-funnel"></script><script src="components/discovery-model.js?v=20261102-organized-v1"></script><script src="components/form-router.js?v=inquiry-review-1"></script><script src="components/approved-pages.js?v=inquiry-review-1"></script>
 <script src="components/navigation.js?v=20261102-organized-v1" defer></script>
 <script src="components/signature-motion.js?v=20261102-editorial-v2" defer></script>
-<script src="components/legit-site-model.js?v=20261102-rental-v1" defer></script><script src="components/legit-site.js?v=20261102-editorial-v2" defer></script>
+<script src="components/legit-site-model.js?v=20261102-rental-v1" defer></script><script src="components/legit-site.js?v=inquiry-review-1" defer></script>
 </body>
 </html>
 

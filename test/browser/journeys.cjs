@@ -149,7 +149,7 @@ async function main() {
   const simple = [
     ['contact.html', async (page) => {
       await page.fill('input[name=name]', 'Ana Cruz'); await page.fill('input[name=email]', 'ana@example.com');
-      for (const sel of ['inquiryType', 'timeline', 'budget']) { const s = page.locator(`select[name=${sel}]`); if (await s.count()) await s.selectOption({ index: 1 }); }
+      await page.locator('select[name=inquiryType]').selectOption('Booking Desk');
       await page.fill('textarea[name=message]', 'We need help planning a product launch.');
     }, 'general'],
     ['about.html', async (page) => {
@@ -188,6 +188,11 @@ async function main() {
       await page.check('input[name=privacyConsent]');
       const sent = await submitAndConfirm(page);
       assert.equal(sent['Submission type'], type);
+      if (type === 'general') {
+        assert.equal(sent['Project type'], 'Booking Desk');
+        assert.equal(sent.Budget, '');
+        assert.equal(sent['Preferred schedule or timeline'], '');
+      }
       log.push(`${file} at ${width}px: refused without consent, then delivered (${type})`);
       await page.context().close();
     }
@@ -226,7 +231,7 @@ async function main() {
     await page.goto(`${base}/contact.html`);
     await page.fill('input[name=name]', 'Ana Cruz'); await page.fill('input[name=email]', 'ana@example.com');
     await page.fill('textarea[name=message]', 'Testing a provider outage.');
-    for (const sel of ['inquiryType', 'timeline', 'budget']) { const s = page.locator(`select[name=${sel}]`); if (await s.count()) await s.selectOption({ index: 1 }); }
+    await page.locator('select[name=inquiryType]').selectOption('Booking Desk');
     await page.check('input[name=privacyConsent]');
     const before = delivered.length;
     await page.waitForTimeout(1300);

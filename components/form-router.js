@@ -168,7 +168,7 @@
     statusEl.textContent = message;
     if (state === 'error') {
       const email = document.createElement('a');
-      email.href = 'mailto:' + DESTINATION_EMAIL;
+      email.href = 'mailto:' + DESTINATION_EMAIL + '?subject=SENZ%20inquiry';
       email.textContent = DESTINATION_EMAIL;
       statusEl.append(' Email SENZ directly at ', email, '.');
     }
@@ -252,6 +252,34 @@
       honeypot.style.width = "1px";
       honeypot.style.height = "1px";
       form.append(honeypot);
+    }
+    const review = form.querySelector('.inquiry-review');
+    if (review) {
+      review.hidden = false;
+      const preview = review.querySelector('textarea');
+      const feedback = review.querySelector('[aria-live]');
+      const fields = {inquiryType:'Topic', name:'Name', email:'Reply email', message:'Brief', organization:'Organization', position:'Role', phone:'Phone', timeline:'Timing', budget:'Budget'};
+      function refresh() {
+        preview.value = Object.entries(fields).flatMap(([key, label]) => {
+          const value = form.elements.namedItem(key)?.value.trim();
+          return value ? [label + ': ' + value] : [];
+        }).join('\n');
+        feedback.textContent = '';
+      }
+      review.addEventListener('toggle', () => { if (review.open) refresh(); });
+      form.addEventListener('input', refresh);
+      form.addEventListener('reset', () => { review.open = false; preview.value = ''; feedback.textContent = ''; });
+      review.querySelector('button').addEventListener('click', async () => {
+        refresh();
+        try {
+          await navigator.clipboard.writeText(preview.value);
+          feedback.textContent = 'Brief copied.';
+        } catch {
+          preview.focus();
+          preview.select();
+          feedback.textContent = 'Your brief is selected. Use your device’s Copy command.';
+        }
+      });
     }
     form.addEventListener("submit", (event) => {
       event.preventDefault();
