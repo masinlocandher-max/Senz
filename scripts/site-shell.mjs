@@ -14,7 +14,7 @@ export function siteHeader(file) {
     const current = (href === file || (href === 'legit-official-site/' && file.startsWith('legit-official-site/')) || (href === 'digital-products.html' && file.startsWith('products/'))) ? ' aria-current="page"' : '';
     return `<a href="${prefix}${href}"${current}>${label}</a>`;
   }).join('');
-  return `<header class="senz-global-header"><div class="senz-global-inner"><a class="senz-lockup" href="${home}" aria-label="SENZ home"><img src="${prefix}assets/senz-original-mark.png" width="48" height="48" alt=""><span><strong>SENZ</strong><small><span class="brand-descriptor">Strategic Communications &amp; Digital Solutions</span>An FMB&amp;CO brand</small></span></a><nav class="senz-global-nav" id="primary-navigation" aria-label="Main navigation">${links}</nav><button class="senz-menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" hidden>Menu</button></div></header>`;
+  return `<header class="senz-global-header"><div class="senz-global-inner"><a class="senz-lockup" href="${home}"><img src="${prefix}assets/senz-original-mark.png" width="48" height="48" alt=""><span><strong>SENZ</strong><small><span class="brand-descriptor">Strategic Communications &amp; Digital Solutions</span>An FMB&amp;CO brand</small></span></a><nav class="senz-global-nav" id="primary-navigation" aria-label="Main navigation">${links}</nav><button class="senz-menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" hidden>Menu</button></div></header>`;
 }
 
 export function siteFooter(file) {
