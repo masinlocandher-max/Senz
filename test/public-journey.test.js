@@ -57,12 +57,12 @@ test('services and undecided visitors receive a project brief, while an estimate
   assert.equal(model.normalize({...answers, need:'fotolab'},catalog).need, undefined);
 });
 
-test('every header offers the guide directly and internal form controls do not transmit personal data in a URL', () => {
+test('every header offers the marketplace directly and internal form controls do not transmit personal data in a URL', () => {
   for (const file of pages) {
     const html = read(file);
     const header = html.match(/<header class="senz-global-header">([\s\S]*?)<\/header>/)?.[1];
     assert.ok(header, file);
-    assert.match(header, /href="(?:\.\.\/)?get-started\.html"[^>]*>Get Started<\/a>/, file);
+    assert.match(header, /href="(?:\.\.\/)?digital-products\.html"[^>]*>Marketplace<\/a>/, file);
     assert.match(header,/aria-controls="primary-navigation"/,file);
     for (const f of html.matchAll(/<form\b[^>]*data-senz-form[^>]*>[\s\S]*?<\/form>/g)) {
       assert.match(f[0], /<form\b[^>]*method="post"/i,file);
