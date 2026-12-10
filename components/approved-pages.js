@@ -151,7 +151,10 @@
       matchingOption.textContent = value;
       inquiryType.append(matchingOption);
     }
-    if (matchingOption) inquiryType.value = matchingOption.value;
+    if (matchingOption) {
+      matchingOption.defaultSelected = true;
+      inquiryType.value = matchingOption.value;
+    }
   }
 
   const serviceForm = document.querySelector('form[data-form-kind="general"]');
@@ -160,11 +163,22 @@
     access: 'I am an existing SENZ client and need help finding or restoring my workspace invitation. My business or organization: ',
     install: 'I am an existing SENZ client and need help installing SENZ App. My device and browser: '
   };
-  if (serviceForm && interest === 'Creator website rental') {
+  if (serviceForm && inquiryType && !Object.hasOwn(clientTopics, query.get('client'))) {
     const panel = serviceForm.closest('.form-panel');
-    panel.querySelector('h2').textContent = 'Request a creator website quote';
-    panel.querySelector('.body-copy').textContent = 'Share a link to your work, the inquiries you want to receive and your target launch date. SENZ will confirm the scope, rental fees and availability by email.';
-    serviceForm.querySelector('[type="submit"]').textContent = 'Request my quote';
+    const title = panel.querySelector('h2');
+    const intro = panel.querySelector('.body-copy');
+    const send = serviceForm.querySelector('[type="submit"]');
+    const defaultCopy = [title.textContent, intro.textContent, send.textContent];
+    const copy = new Map([
+      ['Booking Desk', ['Ask about Booking Desk', 'Tell us how you handle event inquiries and follow-ups. This request does not reserve an event or take payment.', 'Send inquiry']],
+      ['Creator website rental', ['Request a creator website quote', 'Share a link to your work, the inquiries you want to receive and your target launch date. SENZ will confirm the scope, rental fees and availability by email.', 'Request my quote']]
+    ]);
+    function updateTopic() {
+      [title.textContent, intro.textContent, send.textContent] = copy.get(inquiryType.value) || defaultCopy;
+    }
+    updateTopic();
+    inquiryType.addEventListener('change', updateTopic);
+    serviceForm.addEventListener('reset', () => setTimeout(updateTopic, 0));
   }
   const isClientSupport = serviceForm && Object.hasOwn(clientTopics, query.get('client'));
   if (isClientSupport) {

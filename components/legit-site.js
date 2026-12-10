@@ -14,14 +14,13 @@
   document.querySelectorAll('[data-los-cta]').forEach(el => el.addEventListener('click', () => track('cta', { placement: el.dataset.losCta })));
   fetch('/components/legit-official-site.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw Error(); return r.json(); }).then(data => {
     const contactForm = document.querySelector('form[data-form-kind="general"]');
-    if (contactForm) {
+    if (contactForm && !contactForm.dataset.clientSupport) {
       const brief = model.readHandoff(location.search, data);
       if (brief || new URLSearchParams(location.search).get('interest') === data.name) {
         document.querySelector('h1').textContent = 'Tell us about your website.';
         document.querySelector('.hero-text .lead').textContent = 'For yourself, your work or your business. Tell SENZ what you want to create, and we’ll help determine the right setup.';
         document.querySelector('.form-panel h2').textContent = 'Request your website quote';
         document.querySelector('.form-panel > .body-copy').textContent = 'SENZ reviews your needs and replies by email. We confirm the scope, fees, renewals and delivery date before you decide to proceed.';
-        document.querySelector('.trust-item:last-child p').textContent = 'Your quote explains the agreed website, responsibilities and ongoing costs before you commit.';
         document.querySelector('.center-head .body-copy').textContent = 'SENZ reviews your website goals, recommends a useful starting point, and confirms what is included. You decide whether to proceed before any paid work begins.';
         const organizationLabel = contactForm.elements.organization.closest('label');
         organizationLabel.firstChild.textContent = 'Business / Organization (optional)';

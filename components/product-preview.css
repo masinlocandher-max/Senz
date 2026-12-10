@@ -15,3 +15,6 @@
 @media(max-width:760px){.product-intro .preview-lead,.preview-products{grid-template-columns:1fr}.preview-products{gap:8px}.desk-figure{padding:18px}.desk-sheet{padding:16px}.product-intro .preview-lead{gap:14px}.preview-products a{padding:12px 34px 12px 15px}}
 .desk-photo{margin:0}.desk-photo .desk-art{position:static;display:block;width:100%;height:auto;max-height:430px;border-radius:20px;object-fit:cover}.desk-photo figcaption{margin:8px 0;color:#455574;font-size:.78rem}.preview-detail h2{font-size:1.4rem;letter-spacing:-.025em}
 .marketplace-intro .preview-products{grid-template-columns:1fr;gap:6px;margin-top:16px}.marketplace-intro .preview-products a{padding:11px 35px 11px 14px;gap:2px}
+
+.booking-inquiry{margin:20px 0;border:1px solid #c8d5e5;border-radius:16px;background:#f4f7fc;padding:18px;color:#142c49}
+.booking-inquiry>p{margin:0;color:#455574;font-size:.85rem}.booking-inquiry h3{margin:6px 0}.booking-inquiry dl{margin:0}.booking-inquiry dl div{display:flex;justify-content:space-between;gap:1em;padding:7px 0;border-bottom:1px solid #d6dfec}.booking-inquiry dd{margin:0;font-weight:600}
