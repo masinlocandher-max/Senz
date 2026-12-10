@@ -271,7 +271,7 @@ async function main() {
   {
     const page = await newPage();
     await page.goto(`${base}/index.html`);
-    await page.getByRole('link', { name: 'Client access', exact: true }).click();
+    await page.getByRole('contentinfo').getByRole('link', { name: 'Client access & app installation', exact: true }).click();
     assert.ok(page.url().endsWith('/client-access.html'));
     assert.equal(await page.locator('a[href^="https://app.senzpr.com"]').count(), 0);
     await page.getByRole('link', { name: 'I’ve sent my request', exact: true }).click();
