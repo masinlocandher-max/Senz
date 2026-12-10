@@ -160,6 +160,12 @@
     access: 'I am an existing SENZ client and need help finding or restoring my workspace invitation. My business or organization: ',
     install: 'I am an existing SENZ client and need help installing SENZ App. My device and browser: '
   };
+  if (serviceForm && interest === 'Creator website rental') {
+    const panel = serviceForm.closest('.form-panel');
+    panel.querySelector('h2').textContent = 'Request a creator website quote';
+    panel.querySelector('.body-copy').textContent = 'Share a link to your work, the inquiries you want to receive and your target launch date. SENZ will confirm the scope, rental fees and availability by email.';
+    serviceForm.querySelector('[type="submit"]').textContent = 'Request my quote';
+  }
   const isClientSupport = serviceForm && Object.hasOwn(clientTopics, query.get('client'));
   if (isClientSupport) {
     serviceForm.dataset.clientSupport = 'true';

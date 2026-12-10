@@ -89,7 +89,7 @@ const personas = [
     await page.locator('[name=timeline]').selectOption('Exploring only');
     await page.locator('[name=message]').fill('Test only: prepare a personal website.');await page.locator('[name=privacyConsent]').check();
     await page.waitForTimeout(1300);await page.locator('form[data-senz-form] button[type=submit]').click();
-    await page.waitForFunction(()=>/could not submit|Unable to deliver/.test(document.querySelector('form[data-senz-form] .form-status,form[data-senz-form] .status')?.textContent||''));
+    await page.waitForFunction(()=>/could not confirm submission/.test(document.querySelector('form[data-senz-form] .form-status,form[data-senz-form] .status')?.textContent||''));
     assert.equal(await page.locator('[name=message]').inputValue(),'Test only: prepare a personal website.');providerUp=true;
    }
    await context.close();

@@ -61,7 +61,7 @@ test('the homepage renders creator rental first without JavaScript and keeps the
  const rental=contents.get('legit-official-site/index.html');
  const first=home.slice(home.indexOf('<main id="main-content">'),home.indexOf('<section class="home-opening'));
  assert.match(first,/<h1[^>]+>Website rental for content creators<\/h1>/);
- assert.match(first,/href="mailto:info\.senz\.pr@gmail\.com\?subject=Creator%20website%20rental%20quote/);
+ assert.match(first,/href="digital-products\.html">Browse digital products/);
  assert.match(first,/href="legit-official-site\/#creator-websites"/);
  assert.doesNotMatch(home,/(?:francine-marie-bautista-senz-founder|fmb-founder)[^"'<>]*\.(?:jpg|png|webp)/i);
  assert.match(contents.get('about.html'),/francine-marie-bautista-senz-founder\.jpg/);
