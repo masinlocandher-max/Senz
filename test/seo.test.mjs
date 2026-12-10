@@ -56,12 +56,12 @@ test('no page or stylesheet loads a font from an outside provider',()=>{
  for(const file of files)assert.doesNotMatch(fs.readFileSync(root+'/'+file,'utf8'),/fonts\.(googleapis|gstatic)\.com/,file);
 });
 
-test('the homepage renders creator rental first without JavaScript and keeps the founder portrait on About', () => {
+test('the homepage renders digital products first without JavaScript and keeps the founder portrait on About', () => {
  const home=contents.get('index.html');
  const rental=contents.get('legit-official-site/index.html');
- const first=home.slice(home.indexOf('<main id="main-content">'),home.indexOf('<section class="home-opening'));
- assert.match(first,/<h1[^>]+>Website rental for content creators<\/h1>/);
- assert.match(first,/href="digital-products\.html">Browse digital products/);
+ const first=home.slice(home.indexOf('<main id="main-content">'),home.indexOf('<section class="home-rental'));
+ assert.match(first,/<h1[^>]+>Build a presence people can act on\.<\/h1>/);
+ assert.match(first,/href="digital-products\.html">Browse Marketplace/);
  assert.match(first,/href="legit-official-site\/#creator-websites"/);
  assert.doesNotMatch(home,/(?:francine-marie-bautista-senz-founder|fmb-founder)[^"'<>]*\.(?:jpg|png|webp)/i);
  assert.match(contents.get('about.html'),/francine-marie-bautista-senz-founder\.jpg/);

@@ -15,16 +15,24 @@ const { server } = require('../../server.js');
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(base);
+      assert.deepEqual(await page.locator('#primary-navigation a').allTextContents(), ['Marketplace','Work with SENZ','About','Contact']);
+      if (width === 390 || width === 1440) {
+        await page.locator('.product-intro').getByRole('link',{name:'Work with SENZ'}).click();
+        await page.getByRole('heading',{level:1,name:'Work with SENZ'}).waitFor();
+        await page.getByRole('link',{name:'Send a project inquiry'}).click();
+        assert.equal(new URL(page.url()).pathname,'/contact.html');
+        await page.goto(base);
+      }
       const track = page.locator('#featured-services');
       const counter = page.locator('[data-promo-indicator]');
-      const creator = page.getByRole('heading', { level: 1, name: 'Website rental for content creators' });
+      const creator = page.getByRole('heading', { level: 2, name: 'Website rental for content creators' });
       assert.ok(await creator.isVisible());
       assert.equal(await counter.textContent(), '01');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       const creatorLink = track.getByRole('link', { name: 'Explore creator website rental' });
       assert.equal(await creatorLink.getAttribute('href'), 'legit-official-site/#creator-websites');
-      const box = await creatorLink.boundingBox();
-      assert.ok(box.y + box.height < 840, 'quote CTA above fold');
+      const box = await page.getByRole('link', { name: 'Browse Marketplace' }).boundingBox();
+      assert.ok(box.y + box.height < 840, 'product CTA above fold');
       if (process.env.SENZ_QA_SCREENS && [390, 1440].includes(width)) {
         fs.mkdirSync(process.env.SENZ_QA_SCREENS, { recursive: true });
         await page.screenshot({ path: `${process.env.SENZ_QA_SCREENS}/senz-home-${width}.png` });
@@ -41,7 +49,7 @@ const { server } = require('../../server.js');
       const productResponse = await page.request.get(new URL(detail, base).href);
       assert.equal(productResponse.status(), 200);
       assert.match(await productResponse.text(), /does not issue official receipts/);
-      assert.equal(await page.locator('#digital-solutions .home-featured-products a').first().getAttribute('href'), detail);
+      assert.ok(await pos.getByRole('link', {name:'See POS capabilities and limits'}).isVisible());
       await track.focus();
       await track.press('ArrowRight');
       await page.waitForFunction(() => document.querySelector('[data-promo-indicator]').textContent === '03');
@@ -89,8 +97,16 @@ const { server } = require('../../server.js');
       await page.waitForFunction(() => document.querySelector('.form-status')?.textContent.includes('LOCAL-QA'));
       assert.match(await status.textContent(), /accepted for delivery/);
       await page.goto(base);
-      await page.getByRole('link', {name:'Browse digital products'}).click();
-      assert.ok(await page.locator('.catalog-item').count() > 0);
+      await page.getByRole('link', {name:'Browse Marketplace'}).click();
+      const offers = page.locator('.preview-products a strong');
+      assert.deepEqual(await offers.allTextContents(), ['Booking Desk','QR Menu','Digital Catalog']);
+      await page.locator('.preview-products a').first().click();
+      assert.equal(new URL(page.url()).hash,'#booking-desk');
+      if (process.env.SENZ_QA_SCREENS && [390,1440].includes(width)) {
+        await page.evaluate(() => window.scrollTo(0,0));
+        await page.screenshot({path:process.env.SENZ_QA_SCREENS + '/marketplace-' + width + '.png'});
+      }
+      assert.equal(await page.locator('.catalog-item').count(),13);
       assert.equal(await page.getByRole('link', {name:/buy now|checkout/i}).count(), 0);
       const checkoutAttempts = [];
       await page.route('**/*', route => {
@@ -113,7 +129,7 @@ const { server } = require('../../server.js');
     }
     const noScript = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 840 } });
     await noScript.goto(base);
-    assert.ok(await noScript.getByRole('heading', { level: 1, name: 'Website rental for content creators' }).isVisible());
+    assert.ok(await noScript.getByRole('heading', { level: 2, name: 'Website rental for content creators' }).isVisible());
     assert.equal(await noScript.locator('#featured-services article').count(), 4);
     await noScript.getByRole('link', { name: 'Explore creator website rental' }).click();
     assert.equal(new URL(noScript.url()).hash, '#creator-websites');

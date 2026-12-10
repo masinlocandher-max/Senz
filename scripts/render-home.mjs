@@ -1,6 +1,5 @@
-import fs from 'node:fs';
+import { bookingFigure } from './product-preview.mjs';
 import { quoteEmail } from './request-quote.mjs';
-const content = JSON.parse(fs.readFileSync(new URL('../components/home-content.json', import.meta.url), 'utf8'));
 const esc = s => String(s).replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const paths = {
   arrow: '<path d="M4 12h16m-6-6 6 6-6 6"/>',
@@ -41,7 +40,7 @@ function renderPromotion() {
   const panels = [
     ['01 / FOR CONTENT CREATORS', 'Website rental for content creators',
       'One link for your best work, brand deals and booking inquiries.',
-      'legit-official-site/#creator-websites', 'Browse digital products', 'digital-products.html',
+      'legit-official-site/#creator-websites', 'See website examples', 'legit-official-site/#website-examples',
       'Mara Reyes', 'Creator portfolio', 'Selected work', 'Brand inquiries', 'Fictional website example'],
     ['02 / FOR SHOPS & CAFÉS', 'A POS setup for your business',
       'Plan how you’ll record counter sales, track stock and check daily totals.',
@@ -61,13 +60,12 @@ function renderPromotion() {
   ];
   return `<section class="home-promotions" aria-label="Featured SENZ services">
     <div class="home-shell">
-      <div class="home-promo-heading"><p>SENZ Strategic Communications &amp; Digital Solutions</p><span>Philippines</span></div>
+      <div class="home-promo-heading"><p>SENZ Strategic Communications &amp; Digital Solutions</p><span>Custom projects · By quotation</span></div>
       <p class="home-promo-positioning">We clarify your message, then help you choose the right website and digital systems for how you sell, serve and operate.</p>
       <div class="home-promo-track" id="featured-services" tabindex="0" role="region" aria-label="Slide through featured services">
         ${panels.map(([label, title, description, quote, more, href, mockTitle, mockLabel, mockOne, mockTwo, mockNote], i) => {
-          const heading = i === 0 ? 'h1' : 'h2';
           return `<article class="home-promo-slide" aria-labelledby="promo-title-${i}">
-            <div class="home-promo-copy"><p class="home-promo-kicker">${label}</p><${heading} id="promo-title-${i}">${title}</${heading}>
+            <div class="home-promo-copy"><p class="home-promo-kicker">${label}</p><h2 id="promo-title-${i}">${title}</h2>
             <p class="home-promo-description">${description}</p>
             <div class="button-row">${cta(i === 0 ? 'Explore creator website rental' : 'Request a quote', quote)}${textLink(more, href)}</div>
             <p class="home-promo-note">By quotation. ${i === 1 ? 'Scope and availability review only. Not available for purchase.' : 'Scope, fees and availability are confirmed before you commit.'}</p></div>
@@ -83,41 +81,14 @@ function renderPromotion() {
 }
 
 export function renderHomepage(catalog) {
-  const find = id => {
-    const product = catalog.products.find(p => p.id === id);
-    if (!product) throw new Error(`Missing homepage product: ${id}`);
-    return product;
-  };
-  const groups = content.productGroups.map(group => `<div class="home-product-group"><h3>${esc(group.name)}</h3><ul>${group.ids.map(id => {
-    const p = find(id);
-    return `<li><a href="${esc(p.publicSlug.slice(1))}"><span><strong>${esc(p.name.replace(/^SENZ /, ''))}</strong><small>${esc(p.summary)}</small><small>${esc(p.publicStatusLabel)}</small></span>${arrow}</a></li>`;
-  }).join('')}</ul></div>`).join('');
   const templates = [['professional','Professional','For freelancers & personal brands'],['business','Business','For startups & growing businesses'],['portfolio','Portfolio','For creatives & independent work']];
-  const featured = [
-    ['pos','POS and Inventory','Plan how to record counter sales, stock and daily totals.',`<div class="home-menu-preview" aria-hidden="true"><div class="home-menu-brand">MESA<br><small>COFFEE COUNTER · EXAMPLE</small></div>${image('senz-app-merienda.webp','')}<div><strong>Counter sales</strong><span>Stock counts · Daily totals</span></div></div>`],
-    ['qr-menu','QR Menu','Make your latest menu easy to find.',`<div class="home-menu-preview" aria-hidden="true"><div class="home-menu-brand">MESA<br><small>THE NEIGHBORHOOD TABLE</small></div>${image('senz-app-merienda.webp','')}<div><strong>A little something good.</strong><span>Fresh from the kitchen</span></div></div>`],
-    ['booking','Booking','Let customers request a time.',`<div class="home-product-screen">${image('app-screen-bookings.webp','SENZ Booking sample appointment dashboard.',1440,1009)}</div>`],
-    ['digital-catalog','Digital Catalog','Show your products. Invite an inquiry.',`<div class="home-catalog-preview" aria-hidden="true"><b>THE CONSIDERED COLLECTION</b><div>${image('senz-catalog-sample.webp','',1254,1254)}</div><span>Objects for everyday living.</span></div>`]
-  ];
   return `<main id="main-content">
+  <section class="product-intro" id="digital-solutions" aria-labelledby="product-first"><div class="preview-lead" id="solutions"><div id="who-we-help"><p class="preview-label">Strategic communications &amp; digital solutions</p><h1 id="product-first">Build a presence people can act on.</h1><p class="intro-copy">SENZ helps businesses shape their message, reach people through PR and put practical tools behind their online presence.</p><div class="button-row" id="packages">${cta('Browse Marketplace','digital-products.html')}${textLink('Work with SENZ','services.html')}</div><p class="preview-status">Explore Booking Desk, QR Menu and Digital Catalog. Self-serve purchasing is not open yet.</p></div>${bookingFigure('hero')}</div></section>
   ${renderPromotion()}
-  <section class="home-opening home-overview" aria-labelledby="hero-title"><div class="home-shell">
-    <h2 id="hero-title">Explore SENZ</h2>
-    <ol class="home-connection home-image-columns" id="solutions" aria-label="Explore services and company">
-      <li><a class="home-image-card" href="services.html"><img src="assets/senz-strategy-v2.webp" width="1400" height="933" alt="" loading="lazy" decoding="async"><div class="home-image-caption"><strong>Communications</strong>${arrow}</div></a></li>
-      <li><a class="home-image-card" href="#digital-solutions"><img src="assets/senz-connected-workspace.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"><div class="home-image-caption"><strong>Digital solutions</strong>${arrow}</div></a></li>
-      <li><a class="home-image-card" href="about.html"><img src="assets/senz-signature-glass.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"><div class="home-image-caption"><strong>About SENZ</strong>${arrow}</div></a></li>
-    </ol>
-    <div id="who-we-help" class="home-audience"><p>For creators, independent professionals, businesses and organizations in the Philippines.</p></div>
-  </div></section>
   <section class="home-rental" id="website-rental" aria-labelledby="rental-heading"><div class="home-shell"><div class="home-section-heading"><div><p class="home-label">Website rental</p><h2 id="rental-heading">Your space.<br>Your next chapter.</h2></div><div><p class="home-lead">A professional home for your work, your business and your next opportunity. Explore a direction that feels like you.</p><div class="button-row">${cta('Explore website rental', 'legit-official-site/')}${textLink('How it works', 'legit-official-site/#how-it-works')}</div></div></div><div class="home-template-grid">${templates.map(([kind,title,description])=>`<a class="home-template-card" href="legit-official-site/?example=${kind === 'business' ? 'business' : 'professional'}#website-examples"><div class="home-template-art">${websitePreview(kind)}</div><div class="home-card-copy"><h3>${title}</h3><p>${description}</p><span class="home-round-arrow">${arrow}</span></div></a>`).join('')}</div><p class="home-note home-sample-note">Fictional design directions. Your content, design, setup, support and renewal terms are agreed in your quote.</p></div></section>
   <section class="home-company-note" id="human-led" aria-label="How SENZ works"><div class="home-shell"><p>Positioning, messaging and the customer experience, planned together.</p>${textLink('Explore our communications work', 'services.html')}</div></section>
-  <section class="home-products" id="digital-solutions" aria-labelledby="digital-heading"><div class="home-shell"><div class="home-section-heading"><div><p class="home-label">Digital solutions</p><h2 id="digital-heading">Tools for how<br>your business runs.</h2></div><div><p class="home-lead">Start with the work you need to make easier: counter sales and stock, appointment requests, or showing customers what you sell.</p>${textLink('Explore all products', 'digital-products.html')}</div></div><div class="home-featured-products">${featured.map(([id,title,description,visual])=>{
-    const p = find(id);
-    return `<a class="home-product-card" href="${esc(p.publicSlug.slice(1))}"><div class="home-product-art">${visual}</div><div class="home-card-copy"><h3>${title}</h3><p>${description}</p><span class="home-product-status">${esc(p.publicStatusLabel)}</span><span class="home-card-link">Explore ${arrow}</span></div></a>`;
-  }).join('')}</div><p class="home-availability">Product previews. Ask about scope and availability before making any commitment.</p><details class="home-full-catalog"><summary>Explore the complete product range <span>${catalog.products.length} solutions</span>${icon('chevron')}</summary><div class="home-product-groups">${groups}</div><div class="button-row" id="packages">${cta('Compare products &amp; pricing', 'digital-products.html')}${cta('Help me choose', 'get-started.html', false)}</div></details></div></section>
   <section class="home-app" id="senz-app" aria-labelledby="app-heading"><div class="home-shell home-app-layout"><figure class="home-app-device"><div class="home-phone"><img src="assets/app-screen-crm-mobile.webp" width="390" height="844" loading="lazy" decoding="async" alt="Actual SENZ CRM mobile interface showing sample client follow-ups."></div><figcaption>Actual interface · Sample data</figcaption></figure><div class="home-app-copy"><p class="home-label">SENZ App</p><h2 id="app-heading">All your tools.<br>One workspace.</h2><p class="home-lead">A place for your eligible SENZ tools, assigned to your account when your service is ready and activated.</p><div class="button-row">${cta('Existing client? Start here', 'client-access.html', false)}${textLink('Explore the app', 'digital-products.html')}</div><p class="home-note">${catalog.releaseState === 'released' ? 'Access depends on your activated products and assigned seats.' : 'Public app access is not yet released. Existing clients can follow up on requests and access arrangements.'}</p></div><ul class="home-app-benefits"><li>${icon('grid')}<div><h3>Your licensed tools</h3><p>Access follows your agreed service.</p></div></li><li>${icon('document')}<div><h3>Keep work together</h3><p>One place for the tools you use.</p></div></li><li>${icon('screen')}<div><h3>Desktop or mobile</h3><p>A browser-based workspace.</p></div></li></ul></div></section>
   <section class="home-company-note" id="partnership" aria-label="Partner with SENZ"><div class="home-shell"><p>Work with SENZ to bring digital services to your clients.</p>${textLink('Partner program', 'partner-program.html')}</div></section>
-  <section class="home-company-note home-company-last" id="authority-check" aria-labelledby="closing-heading"><div class="home-shell"><div><h2 id="closing-heading">Let’s talk about your project.</h2><p>Tell us your goal. We’ll confirm what’s possible and send a quote if it’s a fit.</p></div>${cta('Email SENZ', 'mailto:info.senz.pr@gmail.com')}</div></section>
+  <section class="home-company-note home-company-last" id="authority-check" aria-labelledby="closing-heading"><div class="home-shell"><div><h2 id="closing-heading">Let’s talk about your project.</h2><p>Tell us your goal. We’ll confirm what’s possible and send a quote if it’s a fit.</p></div>${cta('Send a project inquiry', 'contact.html')}</div></section>
   </main>`;
 }

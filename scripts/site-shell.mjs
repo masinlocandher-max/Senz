@@ -1,11 +1,8 @@
 import { normalizeControlIcons } from './control-icons.mjs';
 
 const primaryLinks = [
-  ['services.html', 'Communications'],
-  ['legit-official-site/', 'Website rental'],
-  ['digital-products.html', 'Digital products'],
-  ['free-tools.html', 'Free tools'],
-  ['partner-program.html', 'Partners'],
+  ['digital-products.html', 'Marketplace'],
+  ['services.html', 'Work with SENZ'],
   ['about.html', 'About'],
   ['contact.html', 'Contact']
 ];
@@ -17,7 +14,7 @@ export function siteHeader(file) {
     const current = (href === file || (href === 'legit-official-site/' && file.startsWith('legit-official-site/')) || (href === 'digital-products.html' && file.startsWith('products/'))) ? ' aria-current="page"' : '';
     return `<a href="${prefix}${href}"${current}>${label}</a>`;
   }).join('');
-  return `<header class="senz-global-header"><div class="senz-global-inner"><a class="senz-lockup" href="${home}"><img src="${prefix}assets/senz-original-mark.png" width="48" height="48" alt=""><span><strong>SENZ</strong><small><span class="brand-descriptor">Strategic Communications &amp; Digital Solutions</span>An FMB&amp;CO brand</small></span></a><nav class="senz-global-nav" id="primary-navigation" aria-label="Main navigation">${links}<a class="senz-mobile-start" href="${prefix}get-started.html">Get Started</a></nav><a class="senz-client-access" href="${prefix}client-access.html"${file === 'client-access.html' ? ' aria-current="page"' : ''}>Client access</a><a class="senz-start" href="${prefix}get-started.html"${file === 'get-started.html' ? ' aria-current="page"' : ''}>Get Started</a><button class="senz-menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" hidden>Menu</button></div></header>`;
+  return `<header class="senz-global-header"><div class="senz-global-inner"><a class="senz-lockup" href="${home}"><img src="${prefix}assets/senz-original-mark.png" width="48" height="48" alt=""><span><strong>SENZ</strong><small><span class="brand-descriptor">Strategic Communications &amp; Digital Solutions</span>An FMB&amp;CO brand</small></span></a><nav class="senz-global-nav" id="primary-navigation" aria-label="Main navigation">${links}</nav><button class="senz-menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" hidden>Menu</button></div></header>`;
 }
 
 export function siteFooter(file) {
