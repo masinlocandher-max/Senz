@@ -31,4 +31,4 @@ The homepage promotes SENZ App through real product screens and a clear path to 
 Keep public copy outcome-led. Do not use “AI” as a marketing label or make unsupported cheapest/best claims. Product behavior, automation disclosures, prices and access rules must remain accurate.
 
 ## Capabilities
-Communications, PR, marketing, digital systems, imaging, music and creative kits are capabilities within SENZ. Do not present them as unrelated companies or require clients to navigate internal divisions.
+Organize client-facing capabilities under three connected pillars: SENZ Strategy (communications, PR, brand positioning and campaign planning), SENZ Creative (creative direction and the existing production team: photography, video, music, visual storytelling and creative kits), and SENZ Digital (websites, digital experiences and business workflows). These are service pillars of one SENZ brand, not separate companies or changes to product entitlements. Projects are scoped by quotation. Do not claim staffing levels, equipment, past clients or production scale without evidence.
