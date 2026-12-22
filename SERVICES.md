@@ -1,36 +1,22 @@
 # SENZ Services
 
-## Strategic Communications
-- Brand positioning
-- Messaging strategy
-- Communication planning
-- Reputation management
+Three connected service pillars. Every project is scoped and quoted separately.
 
-## Creative Direction
-- Brand identity systems
-- Campaign concepts
-- Visual direction
-- Story development
+## SENZ Strategy
+- Brand positioning and messaging
+- Strategic communications and public relations
+- Reputation planning and public perception
+- Campaign development and audience strategy
 
-## Digital
-- Website development
-- Digital platforms
-- Online experiences
-- Content systems
+## SENZ Creative
+- Creative direction and brand identity systems
+- Photography and video production
+- Music production and visual storytelling
+- Campaign concepts, content and creative kits
 
-## Media Production
-- Photography
-- Video production
-- Music production
-- Visual storytelling
+## SENZ Digital
+- Website development and digital experiences
+- Digital platforms and content systems
+- Business workflow and digital tool scoping
 
-## Public Relations
-- PR strategy
-- Media relations
-- Narrative building
-- Public perception management
-
-## Marketing
-- Campaign development
-- Social media strategy
-- Audience growth systems
+SENZ has a production team. Availability, deliverables and production requirements are confirmed for each project. Public software availability remains governed by the commercial catalog and release contract.

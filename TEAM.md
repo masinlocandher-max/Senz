@@ -4,13 +4,13 @@
 Francine Marie Bautista (FMB)
 Creative Director | Strategist | Storyteller
 
-## Future Departments
+## Current production capability and proposed team structure
 
 ### Strategy Team
 Brand strategists, communication planners, researchers.
 
-### Creative Team
-Designers, photographers, videographers, writers, creatives.
+### Creative / Production Team
+SENZ has an existing production team, confirmed by the founder. Photography, video, music and visual storytelling are documented service capabilities; staffing, equipment, availability and project-specific responsibilities require separate confirmation. Other departments listed here are planned functional groupings, not verified staffing claims.
 
 ### Digital Team
 Developers, product builders, technology specialists.
