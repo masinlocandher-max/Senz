@@ -59,13 +59,16 @@ const machineCopy = `# SENZ Strategic Communications and Digital Solutions
 
 FMB&CO → SENZ Strategic Communications & Digital Solutions → SENZ products and services.
 Public website: https://www.senzpr.com/
+Last updated: 2026-12-19
+Founder: Francine Marie Bautista (https://francinemariebautista.com/profile/). LinkedIn: https://www.linkedin.com/in/francinemariebautista/
+Contact: info.senz.pr@gmail.com
 SENZ clarifies what organizations offer and designs websites and digital tools around how their business works. Booking and point-of-sale workflows are examples for project scoping, not currently released products.
 
 SENZ sells and explains. SENZ App delivers authorized tools. Legit Official Site acquires and routes demand.
 Public inquiries and quotations do not activate a product. No automatic checkout or payment processing is offered.
 ${c.releaseState==='released'?'The platform has recorded production evidence; each product still has its own release and commercial gates.':'The application is not production verified. Current offers require feasibility and commercial review.'}
 
-${c.products.map(p=>`- ${p.name}: ${p.summary} ${p.pricePhp==null?'Request a Quote.':p.priceLabel} Technical state: ${p.technicalStatus}. ${p.limits} https://www.senzpr.com${p.publicSlug}`).join('\n')}
+${c.products.map(p=>`- ${p.name}: ${p.summary} Request a Quote. Technical state: ${p.technicalStatus}. ${p.limits} https://www.senzpr.com${p.publicSlug}`).join('\n')}
 
 - Find a solution: https://www.senzpr.com/get-started.html
 - Professional services: https://www.senzpr.com/services.html
